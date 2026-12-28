@@ -1,4 +1,17 @@
 (function () {
+  // 電球：明るい表示と暗い表示の切り替え（選んだほうをこの端末で覚えておく）
+  const root = document.documentElement, bulb = document.querySelector('.bulb');
+  if (bulb) {
+    const show = () => bulb.setAttribute('aria-pressed', String(root.dataset.theme === 'dark'));
+    bulb.addEventListener('click', () => {
+      const dark = root.dataset.theme !== 'dark';
+      if (dark) root.dataset.theme = 'dark'; else delete root.dataset.theme;
+      try { localStorage.setItem('izumi-theme', dark ? 'dark' : 'light'); } catch (e) { /* 保存できない環境では、このページだけ切り替わる */ }
+      show();
+    });
+    show();
+  }
+
   // Gallery の絞り込み
   document.querySelectorAll('.filter button').forEach((b, _, all) => b.addEventListener('click', () => {
     all.forEach(x => x.setAttribute('aria-pressed', x === b));

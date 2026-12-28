@@ -6,6 +6,9 @@
   const BIRD = 'M182,640c10-96,22-180,43-264,22.95-91.82,54-150,96-176,23.82-14.75,54-20,88-9,22.68,7.34,39.45,23.6,48.11,33.61,4.54,5.25,10.71,8.82,17.52,10.15,42.35,8.3,70.62,16.11,92.19,27.6,1.21.64,2.27,1.55,3.03,2.69,1.7,2.58,2.38,6.92-9.84,8.95-11.92,1.99-15,2-46,6.98-8.89,1.43-30.62,6.91-40,19.92-8,11.1-8,28.1-2,45.1s40.1,96.24,52,181c8,57,6,113,6,113';
   const EYE = 'M402,261.5c0,6.35-3.65,11.5-10,11.5s-11.5-3.5-12-10.5c-.45-6.34,5.15-11.5,11.5-11.5s10.5,4.15,10.5,10.5Z';
 
+  const VER = '5'; // 見た目のファイルを変えたら数字を上げる（古い表示が残るのを防ぐ）
+  const BULB = '<button class="bulb" type="button" aria-label="ダークモード" aria-pressed="false" title="明かりを切り替える"><svg viewBox="2 0 32 32" aria-hidden="true"><path d="M14.5 23.5c0-2.2-3.5-3.9-3.5-8.5a7 7 0 0 1 14 0c0 4.6-3.5 6.3-3.5 8.5zM15 26.7h6M16.4 29.8h3.2"/><path class="rays" d="M18 4.6V1.6M10.6 7.6 8.5 5.5M25.4 7.6l2.1-2.1M7.4 15h-3M28.6 15h3"/></svg></button>';
+
   const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const safeUrl = u => /^https?:\/\//i.test(String(u || '').trim()) ? String(u).trim() : '';
   const paras = t => String(t || '').trim().split(/\n\s*\n/).filter(Boolean).map(p => `<p>${esc(p).replace(/\n/g, '<br>')}</p>`).join('');
@@ -41,18 +44,20 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500&amp;display=swap">
-<link rel="stylesheet" href="${r}assets/style.css">
+<link rel="stylesheet" href="${r}assets/style.css?v=${VER}">
+<script>try{if(localStorage.getItem('izumi-theme')==='dark')document.documentElement.dataset.theme='dark'}catch(e){}</script>
 </head>
 <body class="${o.cls || ''}">
 <header class="head">
 <div class="who"><${N} class="name"><a href="${r}index.html">${esc(who)}</a></${N}><p class="roles">${esc(s.roles)}</p></div>
 ${o.home ? '' : `<nav aria-label="メニュー">${nav}${x ? `<a href="${esc(x)}" target="_blank" rel="noopener">X</a>` : ''}</nav>`}
+${BULB}
 </header>
 <main>
 ${o.body}
 </main>
 <footer class="foot"><small>&copy; ${esc(s.nameEn)}</small></footer>
-<script src="${r}assets/site.js"></script>
+<script src="${r}assets/site.js?v=${VER}"></script>
 </body>
 </html>
 `;
