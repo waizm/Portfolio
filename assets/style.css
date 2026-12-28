@@ -1,5 +1,5 @@
-:root{color-scheme:light;--accent:#00C3FF;--paper:#f4f4f4;--veil:rgb(244 244 244/.93);--ink:#000;--sub:#555;--hair:#bdbdbd;--gut:clamp(20px,4.4vw,64px);--gap:clamp(16px,2vw,28px);--ease:cubic-bezier(.2,.7,.2,1)}
-:root[data-theme=dark]{color-scheme:dark;--paper:#171717;--ink:#f0f0f0;--sub:#a8a8a8;--hair:#3d3d3d;--veil:rgb(23 23 23/.9)}
+:root{color-scheme:light;--accent:#00C3FF;--dash:#9a9a9a;--paper:#f4f4f4;--veil:rgb(244 244 244/.93);--ink:#000;--sub:#555;--hair:#bdbdbd;--gut:clamp(20px,4.4vw,64px);--gap:clamp(16px,2vw,28px);--ease:cubic-bezier(.2,.7,.2,1)}
+:root[data-theme=dark]{color-scheme:dark;--paper:#171717;--ink:#f0f0f0;--sub:#a8a8a8;--hair:#3d3d3d;--dash:#6b6b6b;--veil:rgb(23 23 23/.9)}
 *{box-sizing:border-box;min-width:0}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;min-height:100svh;display:flex;flex-direction:column;background:var(--paper);color:var(--ink);font:400 16px/1.9 "fot-cezanne-pron","Zen Kaku Gothic New","Hiragino Kaku Gothic ProN","Yu Gothic Medium",Meiryo,sans-serif;letter-spacing:.06em;font-feature-settings:"palt";font-synthesis:none;overflow-wrap:anywhere;transition:background-color .5s,color .5s}
@@ -163,7 +163,9 @@ button{font:inherit;letter-spacing:inherit;color:inherit;background:none;border:
 
 @media (max-width:1180px){.cat li{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:860px){
-.cat{grid-template-columns:1fr}.cat+.cat{margin-top:28px}
+.cat{grid-template-columns:minmax(0,1fr)}.cat+.cat{margin-top:44px}
+.cat h3{display:flex;align-items:center;gap:14px;color:var(--ink);font-weight:500;font-size:15px;margin-bottom:12px}
+.cat h3::after{content:"";flex:1;height:1px;background:repeating-linear-gradient(90deg,var(--dash) 0 2px,transparent 2px 6px)}
 }
 @media (max-width:640px){
 .head{flex-direction:column;position:relative}
@@ -174,12 +176,10 @@ button{font:inherit;letter-spacing:inherit;color:inherit;background:none;border:
 .tile{--h:56vw;flex-grow:calc(var(--r)*10)}
 .tile .cap b{font-size:14px;line-height:1.5}.tile .cap{font-size:12px;line-height:1.6;letter-spacing:.04em;padding-top:10px}
 .info,.year{grid-template-columns:1fr}
-.year h2{margin-bottom:12px}
-.cat h3{line-height:1.6;margin-bottom:4px}
+.year h2{margin-bottom:14px}
 .cat li{font-size:15px;line-height:1.5;letter-spacing:.04em}
 .role{font-size:13px}
 .cat li+li{margin-top:18px}
-.cat+.cat{margin-top:26px}
 .filter{flex-wrap:nowrap;gap:22px;font-size:14px;overflow-x:auto;scrollbar-width:none;margin:-14px calc(var(--gut)*-1) 26px;padding-inline:var(--gut)}
 .filter::-webkit-scrollbar{display:none}.filter button{flex:none;padding:10px 0}
 .plates{margin-inline:calc(var(--gut)*-1);gap:10px}.plates img{max-height:none;width:100%}.plates figcaption{padding-inline:var(--gut)}
