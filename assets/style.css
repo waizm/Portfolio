@@ -164,7 +164,7 @@ button{font:inherit;letter-spacing:inherit;color:inherit;background:none;border:
 @media (max-width:1180px){.cat li{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:860px){
 .cat{grid-template-columns:minmax(0,1fr)}.cat+.cat{margin-top:44px}
-.cat h3{display:flex;align-items:center;gap:14px;color:var(--ink);font-weight:500;font-size:15px;margin-bottom:12px}
+.cat h3{display:flex;align-items:center;gap:14px;color:var(--dash);font-weight:500;font-size:15px;margin-bottom:12px}
 .cat h3::after{content:"";flex:1;height:1px;background:repeating-linear-gradient(90deg,var(--dash) 0 2px,transparent 2px 6px)}
 }
 @media (max-width:640px){
