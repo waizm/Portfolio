@@ -136,13 +136,16 @@ button{font:inherit;letter-spacing:inherit;color:inherit;background:none;border:
 .zoom::backdrop{background:var(--paper)}
 
 /* 実績一覧 */
-.year{display:grid;align-items:baseline;grid-template-columns:minmax(130px,1fr) minmax(0,4fr);gap:8px var(--gap);padding:clamp(28px,3.4vw,52px) 0;border-top:1px solid var(--hair)}
+.year{display:grid;align-items:baseline;grid-template-columns:minmax(110px,.7fr) minmax(0,4fr);gap:8px var(--gap);padding:clamp(28px,3.4vw,52px) 0;border-top:1px solid var(--hair)}
 .year h2{font-size:clamp(26px,2vw,32px);line-height:1.2;letter-spacing:.06em;font-weight:400}
 .cat{display:grid;grid-template-columns:170px minmax(0,1fr);gap:4px var(--gap)}
 .cat+.cat{margin-top:36px}
 .cat h3{font-size:14px;line-height:1.9;padding-top:2px;letter-spacing:.1em;font-weight:400;color:var(--sub)}
 .cat li+li{margin-top:16px}
 .cat li{line-height:1.8;word-break:auto-phrase;text-wrap:pretty}
+.cat li{display:grid;grid-template-columns:minmax(0,46em) 16.5em;gap:3px var(--gap);align-items:baseline}
+.cat li>:first-child{justify-self:start}
+.role{font-size:.9em;color:var(--sub)}
 .cat a{background:linear-gradient(var(--ink),var(--ink)) 0 100%/0 1px no-repeat;transition:background-size .6s var(--ease)}
 .cat a:hover{background-size:100% 1px}
 .out{font-size:.8em;margin-left:.5em;color:var(--accent)}
@@ -158,6 +161,7 @@ button{font:inherit;letter-spacing:inherit;color:inherit;background:none;border:
 .copy{font-size:14px;padding:12px 6px;color:var(--sub)}.copy:hover{color:var(--ink)}
 .note{color:var(--sub);font-size:15px;margin-top:12px;word-break:auto-phrase;text-wrap:balance}
 
+@media (max-width:1180px){.cat li{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:860px){
 .cat{grid-template-columns:1fr}.cat+.cat{margin-top:28px}
 }
@@ -173,7 +177,8 @@ button{font:inherit;letter-spacing:inherit;color:inherit;background:none;border:
 .year h2{margin-bottom:12px}
 .cat h3{line-height:1.6;margin-bottom:4px}
 .cat li{font-size:15px;line-height:1.5;letter-spacing:.04em}
-.cat li+li{margin-top:15px}
+.role{font-size:13px}
+.cat li+li{margin-top:18px}
 .cat+.cat{margin-top:26px}
 .filter{flex-wrap:nowrap;gap:22px;font-size:14px;overflow-x:auto;scrollbar-width:none;margin:-14px calc(var(--gut)*-1) 26px;padding-inline:var(--gut)}
 .filter::-webkit-scrollbar{display:none}.filter button{flex:none;padding:10px 0}

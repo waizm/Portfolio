@@ -157,7 +157,7 @@
   function worksTab() {
     const W = data.works;
     return h('div', {}, h('div', { class: 'top' }, h('div', {}, h('h1', {}, '担当案件'), h('p', { class: 'hint' }, '年度とジャンルごとに自動でまとまります。同じまとまりの中では、上にあるものから順に並びます。')),
-      h('button', { class: 'b main', onclick: () => { W.unshift({ year: now(), category: R.CATEGORIES[0], title: '', url: '', gallery: '' }); touch(); draw(); $('.wk textarea').focus(); } }, '案件を追加')),
+      h('button', { class: 'b main', onclick: () => { W.unshift({ year: now(), category: R.CATEGORIES[0], title: '', role: '', url: '', gallery: '' }); touch(); draw(); $('.wk textarea').focus(); } }, '案件を追加')),
       W.map((w, i) => {
         const lk = h('div', { class: 'lk' });
         const links = () => {
@@ -167,7 +167,7 @@
           if (w.url && !w.gallery) lk.append(input(w, 'url', { type: 'url', 'aria-label': 'URL' }));
         };
         links();
-        return h('div', { class: 'wk' }, year(w), pick(w, 'category', R.CATEGORIES), area(w, 'title', 2, { placeholder: '案件名・担当内容', 'aria-label': '案件名・担当内容' }), lk,
+        return h('div', { class: 'wk' }, year(w), pick(w, 'category', R.CATEGORIES), area(w, 'title', 2, { placeholder: '案件名', 'aria-label': '案件名' }), area(w, 'role', 2, { placeholder: '担当内容（例：背景イラスト制作）', 'aria-label': '担当内容' }), lk,
           h('span', { class: 'mv' }, h('button', { 'aria-label': '上へ', disabled: !i, onclick: () => { move(W, i, i - 1); touch(); draw(); } }, '▲'), h('button', { 'aria-label': '下へ', disabled: i === W.length - 1, onclick: () => { move(W, i, i + 1); touch(); draw(); } }, '▼'),
             h('button', { class: 't del', onclick: () => undoable('案件を削除しました。', () => W.splice(i, 1)) }, '削除')));
       }));

@@ -50,7 +50,7 @@ input[type=checkbox]{width:20px;height:20px;accent-color:#000;margin:0;flex:none
 .foot{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--hair);padding-top:16px}
 details summary{cursor:pointer;font-size:14px;color:var(--sub);padding:6px 0}
 
-.wk{display:grid;grid-template-columns:92px 170px minmax(0,1fr) minmax(0,.8fr) auto;gap:10px;align-items:start;padding:12px 0;border-top:1px solid var(--hair)}
+.wk{display:grid;grid-template-columns:84px 158px minmax(0,1.25fr) minmax(0,.8fr) minmax(0,.8fr) auto;gap:10px;align-items:start;padding:12px 0;border-top:1px solid var(--hair)}
 .wk select,.wk input,.wk textarea{font-size:15px;padding:8px 10px}
 .wk textarea{height:64px;line-height:1.6}
 .wk .lk{display:grid;gap:6px}

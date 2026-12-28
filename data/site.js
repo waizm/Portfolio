@@ -199,63 +199,72 @@ window.SITE = {
     {
       "year": 2026,
       "category": "Background Art",
-      "title": "TVアニメ『魔法騎士レイアース』エンディング 美術ボード制作",
+      "title": "TVアニメ『魔法騎士レイアース』エンディング",
+      "role": "美術ボード制作",
       "url": "https://lunadigi.com/works/ray_ed/",
       "gallery": ""
     },
     {
       "year": 2026,
       "category": "Background Art",
-      "title": "『モンスターストライク』「ビナー 獣神化・改」SPECIAL MOVIE 美術監督補佐として参加",
+      "title": "『モンスターストライク』「ビナー 獣神化・改」SPECIAL MOVIE",
+      "role": "美術監督補佐として参加",
       "url": "https://lunadigi.com/works/smsbn_bg/",
       "gallery": ""
     },
     {
       "year": 2026,
       "category": "Background Art",
-      "title": "TVアニメ『らんま1/2』第3期オープニング カラースクリプト制作に参加",
+      "title": "TVアニメ『らんま1/2』第3期オープニング",
+      "role": "カラースクリプト制作に参加",
       "url": "https://lunadigi.com/works/ranma_op_colorscript/",
       "gallery": ""
     },
     {
       "year": 2026,
       "category": "Background Art",
-      "title": "『Yuzuru Hanyu “REALIVE” an ICE STORY project』アニメーションパート 背景イラスト制作（数点）",
+      "title": "『Yuzuru Hanyu “REALIVE” an ICE STORY project』アニメーションパート",
+      "role": "背景イラスト制作（数点）",
       "url": "https://lunadigi.com/works/yuzuru-hanyu-realive_art/",
       "gallery": ""
     },
     {
       "year": 2026,
       "category": "Background Art",
-      "title": "TVアニメ『透明男と人間女〜そのうち夫婦になるふたり〜』オープニング 3D背景イラストレーターとして参加",
+      "title": "TVアニメ『透明男と人間女〜そのうち夫婦になるふたり〜』オープニング",
+      "role": "3D背景イラストレーターとして参加",
       "url": "",
       "gallery": ""
     },
     {
       "year": 2026,
       "category": "Graphic Design",
-      "title": "「プライド・いんくる部」（NPO法人プライドプロジェクト）の広報チラシを制作",
+      "title": "「プライド・いんくる部」（NPO法人プライドプロジェクト）",
+      "role": "広報チラシを制作",
       "url": "",
       "gallery": "pride-inclubu"
     },
     {
       "year": 2025,
       "category": "Background Art",
-      "title": "スマートフォン向けADVゲームの背景イラスト 多数制作",
+      "title": "スマートフォン向けADVゲーム",
+      "role": "背景イラスト 多数制作",
       "url": "",
       "gallery": ""
     },
     {
       "year": 2025,
       "category": "Graphic Design",
-      "title": "「“震災の教訓を明日へつなぐ” みんなの心のコンサート」公演プログラムのデザインを担当",
+      "title": "「“震災の教訓を明日へつなぐ” みんなの心のコンサート」公演プログラム",
+      "role": "デザインを担当",
       "url": "https://www.hyogo-yakult.jp/blog/news/10831/",
       "gallery": ""
     },
     {
       "year": 2024,
       "category": "Background Art",
-      "title": "MUGENUP 第194回「初夏の日差しを描く一枚」背景塗り仕上げコンテスト 金賞受賞",
+      "title": "MUGENUP 第194回「初夏の日差しを描く一枚」背景塗り仕上げコンテスト",
+      "role": "金賞受賞",
       "url": "",
       "gallery": "mugenup"
     }
