@@ -44,7 +44,8 @@ button{font:inherit;letter-spacing:inherit;color:inherit;background:none;border:
 /* 鳥のマーク */
 .bird .body{fill:none;stroke:var(--ink);stroke-width:9;stroke-linecap:round;stroke-miterlimit:10}
 .bird .body{transition:stroke .5s}
-.bird{overflow:visible;clip-path:inset(-10% -25% 0 -25%)}
+.cover,.ask{touch-action:manipulation}
+.bird{-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;overflow:visible;clip-path:inset(-10% -25% 0 -25%)}
 .bird .lid{fill:none;stroke:var(--ink);stroke-width:6;stroke-linecap:round;opacity:0;transition:opacity .25s,stroke .5s}
 .bird .eye{transition:fill .5s,scale .35s,opacity .1s .25s;fill:var(--ink);transform-box:fill-box;transform-origin:center;animation:blink 7s 4s infinite}
 .draw .body{stroke-dasharray:1;animation:draw 2.4s .2s cubic-bezier(.5,.1,.3,1) both}
@@ -55,11 +56,12 @@ button{font:inherit;letter-spacing:inherit;color:inherit;background:none;border:
 @keyframes blink{0%,96%,100%{transform:none}98%{transform:scaleY(.1)}}
 
 /* 明かりを消すと眠る */
-/* 触らずにいると、うとうとする（doze＝半目、nap＝うたた寝、bow＝おじぎ） */
+/* 触らずにいると、うとうとする（doze＝半目、nap＝うたた寝、bow＝おじぎ、sulk＝そっぽ） */
 .bird .half{transform-box:fill-box;transform-origin:50% 62%;transition:transform .2s}
 .bird.doze .half{transform:scale(1.04,.4);transition:transform 1.8s}
-:is([data-theme=dark] .bird:not(.peek),.bird.nap,.bird.bow) .eye{scale:1 .05;opacity:0}
-:is([data-theme=dark] .bird:not(.peek),.bird.nap,.bird.bow) .lid{opacity:1;transition-delay:.2s}
+:is([data-theme=dark] .bird:not(.peek),.bird.nap,.bird.bow,.bird.sulk) .eye{scale:1 .05;opacity:0}
+:is([data-theme=dark] .bird:not(.peek),.bird.nap,.bird.bow,.bird.sulk) .lid{opacity:1;transition-delay:.2s}
+.bird.sulk .lid,.bird.sulk .eye{transition-duration:.08s;transition-delay:0s}
 
 /* 表紙：鳥を画面いっぱいに切り取り、視線の先（右下）に案内を置く */
 .home{position:relative;min-height:max(100svh,520px)}

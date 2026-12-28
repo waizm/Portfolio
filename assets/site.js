@@ -14,10 +14,11 @@
 
   // 鳥：カーソルや指のほうへ、まず目を向け、少し遅れて頭を傾ける。タップでまばたき、眠っているときは薄目を開ける
   // 眠っている間は寝息を立て、しばらく触らないと、うとうとして眠る。Contact でボタンを押すとおじぎをする
-  // MOVE は動きの大きさ、BREATH は寝息の大きさ、DOZE はうとうとしはじめるまでの秒数
-  const MOVE = 1, BREATH = 2.3, DOZE = 20;
+  // MOVE は動きの大きさ、BREATH は寝息の大きさ、DOZE はうとうとしはじめるまでの秒数、
+  // POKE は何回続けてつつくとそっぽを向くか
+  const MOVE = 1, BREATH = 2.3, DOZE = 20, POKE = 5;
   if (!matchMedia('(prefers-reduced-motion:reduce)').matches) document.querySelectorAll('.bird').forEach(bird => {
-    const body = bird.querySelector('.body'), look = bird.querySelector('.look'), eye = bird.querySelector('.eye');
+    const body = bird.querySelector('.body'), look = bird.querySelector('.look'), eye = bird.querySelector('.eye'), lid = bird.querySelector('.lid'), shut = lid.getAttribute('d');
     const clip = bird.querySelector('clipPath path'), rest = body.getAttribute('d');
     const EX = 390.5, EY = 261.5, NX = 330, NY = 470;   // 目の位置と、傾きの軸になる首の付け根
     // 線を「点と、その前後の持ち手」に分ける
@@ -57,7 +58,7 @@
     const zero = () => ({ a: 0, x: 0, gx: 0, gy: 0, s: 0 }), now = zero(), vel = zero(), to = zero();   // s は眠りの深さ
     const spring = { a: [46, 9.5], x: [46, 11], gx: [190, 25], gy: [190, 25], s: [5, 4.5] };   // [引く強さ, 落ち着く速さ]
     const slow = [5, 4];
-    let frame = 0, last = 0, timer = 0, idle = 0, breath = 0, drowsy = false, bowing = false;
+    let frame = 0, last = 0, timer = 0, idle = 0, breath = 0, drowsy = false, bowing = false, sulking = 0, pokes = 0, poked = 0;
     const tick = t => {
       let left = Math.min(.05, (t - last) / 1000 || .016), busy = to.s > 0; last = t;
       breath = now.s > .01 ? (breath + left / 4.8) % 1 : 0;
@@ -82,7 +83,7 @@
     // うたた寝：まぶたが半分下がり、頭がゆっくり垂れて、そのまま眠る
     const nod = (deg, back = 2.1) => { Object.assign(to, { a: deg * MOVE, x: -deg * MOVE * back, gx: 0, gy: 0 }); go(); };
     const doze = () => {
-      if (asleep() || bowing) return;
+      if (asleep() || bowing || sulking) return;
       clearTimeout(timer); drowsy = true; bird.classList.add('doze'); nod(1.8);
       idle = setTimeout(() => { bird.classList.add('nap'); to.s = 1; nod(3.6); }, 3200);
     };
@@ -96,14 +97,32 @@
     // おじぎ：目を閉じて頭を下げ、戻ったら宛先のほうを見る
     const bow = to2 => {
       if (bowing) return;
-      wake(); clearTimeout(timer); bowing = true; bird.classList.add('bow'); nod(11, .2);
+      wake(); cheer(); clearTimeout(timer); bowing = true; bird.classList.add('bow'); nod(11, .2);
       setTimeout(() => { bird.classList.remove('bow'); if (asleep()) peek(); calm(); }, 950);
       setTimeout(() => { bowing = false; if (to2.isConnected) { const b = to2.getBoundingClientRect(); face(b.left + b.width / 2, b.top + b.height / 2); rested(2200); } }, 1500);
+    };
+    // つつかれすぎると、目をつぶってぷいっと上を向く。つつくのをやめれば機嫌が直る
+    const sulk = () => {
+      if (!sulking) { bird.classList.remove('peek'); lid.setAttribute('d', 'M379.5 257.5q11 3.5 22 6'); bird.classList.add('sulk'); }
+      vel.a -= (sulking ? 40 : 70) * MOVE; nod(-10, .5);
+      clearTimeout(sulking); sulking = setTimeout(() => { cheer(); calm(); if (!asleep()) bat(); }, 3000);
+    };
+    const cheer = () => {
+      if (!sulking) return;
+      clearTimeout(sulking); sulking = pokes = 0; bird.classList.remove('sulk');
+      setTimeout(() => { if (!sulking) lid.setAttribute('d', shut); }, 300);
+    };
+    // 鳥の体の上を、間をあけずに続けて押した回数を数える
+    const tooMuch = e => {
+      const at = new DOMPoint(e.clientX, e.clientY).matrixTransform(body.getScreenCTM().inverse());
+      if (!body.isPointInFill(at)) return false;
+      pokes = e.timeStamp - poked < 800 ? pokes + 1 : 1; poked = e.timeStamp;
+      return sulking || pokes >= POKE;
     };
     const peek = () => { bird.classList.add('peek'); clearTimeout(bird.peek); bird.peek = setTimeout(() => bird.classList.remove('peek'), 1300); };
     const lim = v => Math.max(-1, Math.min(1, v));
     const face = (cx, cy) => {
-      if (asleep() || bowing) return;
+      if (asleep() || bowing || sulking) return;
       const b = bird.getBoundingClientRect(), k = 454 / b.height;
       const vx = (cx - b.left) * k + 176 - EX, vy = (cy - b.top) * k + 180 - EY, len = Math.hypot(vx, vy) || 1, g = 7 * MOVE * Math.min(1, len / 70);
       to.gx = vx / len * g; to.gy = vy / len * g;
@@ -111,7 +130,7 @@
       to.x = 4 * MOVE * lim(vx / 300) - to.a * 2.1;   // 傾けたぶん頭が前後に流れないよう引き戻す
       go();
     };
-    const rested = ms => { clearTimeout(timer); timer = setTimeout(() => { if (!drowsy && !bowing) calm(); }, ms); };
+    const rested = ms => { clearTimeout(timer); timer = setTimeout(() => { if (!drowsy && !bowing && !sulking) calm(); }, ms); };
 
     const start = () => {
       addEventListener('pointermove', e => { wake(); clearTimeout(timer); face(e.clientX, e.clientY); }, { passive: true });
@@ -119,6 +138,8 @@
         wake(); clearTimeout(timer);
         if (e.target.closest && e.target.closest('a,button')) return;
         if (bowing) return;
+        if (tooMuch(e)) { sulk(); return; }
+        if (sulking) return;
         if (asleep()) { peek(); return; }
         face(e.clientX, e.clientY);
         vel.a -= 26 * MOVE; go();
@@ -130,7 +151,7 @@
       document.addEventListener('focusin', e => { wake(); if (e.target.matches('a:focus-visible')) { const b = e.target.getBoundingClientRect(); face(b.left + b.width / 2, b.top + b.height / 2); } });
       ['keydown', 'scroll'].forEach(n => addEventListener(n, wake, { passive: true }));
       document.addEventListener('izumi:sent', e => bow(e.detail));
-      if (bulb) bulb.addEventListener('click', () => { bird.classList.remove('peek'); calm(); });
+      if (bulb) bulb.addEventListener('click', () => { bird.classList.remove('peek'); cheer(); calm(); });
       wake(); calm();
     };
     // トップでは、線が描き終わってから動きはじめる
