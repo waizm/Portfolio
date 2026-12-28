@@ -134,7 +134,11 @@ button{font:inherit;letter-spacing:inherit;color:inherit;background:none;border:
 .tiles{flex-direction:column;flex-wrap:nowrap;gap:40px}.tiles>i{display:none}
 .tile{flex:none}
 .info,.year{grid-template-columns:1fr}
-.year h2{margin-bottom:16px}
+.year h2{margin-bottom:12px}
+.cat h3{line-height:1.6;margin-bottom:4px}
+.cat li{font-size:15px;line-height:1.5;letter-spacing:.04em}
+.cat li+li{margin-top:15px}
+.cat+.cat{margin-top:26px}
 .filter{gap:0 20px;font-size:14px}.filter button{padding:10px 0}
 }
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
