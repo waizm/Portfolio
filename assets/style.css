@@ -50,28 +50,32 @@ button{font:inherit;letter-spacing:inherit;color:inherit;background:none;border:
 [data-theme=dark] .bird .eye{scale:1 .05;opacity:0}
 [data-theme=dark] .bird .lid{opacity:1;transition-delay:.2s}
 
-/* 表紙：鳥が画面の下端に立ち、視線の先に案内がある */
+/* 表紙：鳥を画面いっぱいに切り取り、視線の先（右下）に案内を置く */
+.home{position:relative;min-height:max(100svh,520px)}
 .home main{display:flex}
 .home .head{position:absolute;inset:0 0 auto;z-index:1;padding-bottom:0;pointer-events:none}
 .home .head>*{pointer-events:auto}
 .home .name{font-size:clamp(34px,3.3vw,50px)}
 .home .sub{font-size:clamp(16px,1.35vw,20px);margin-top:clamp(6px,.8vw,12px)}
 .roles{margin-top:clamp(20px,2.6vw,38px);font-size:clamp(14px,1.15vw,17px);letter-spacing:.14em;line-height:1.85}
-.home .foot{position:absolute;right:0;bottom:0;padding-top:0}
-.cover{--f:clamp(16px,min(1.45vw,2.5svh),32px);--g:clamp(36px,5.4vw,104px);--b:clamp(300px,min(87svh,(98vw - 2*var(--gut) - var(--g) - 15.5*var(--f))*1.135),1300px);flex:1;display:flex;justify-content:center;align-items:flex-end;gap:var(--g);padding:24px var(--gut) 0}
-.cover .bird{height:var(--b);width:calc(var(--b)*.8811);flex:none}
+.home .foot{display:none}
+.cover{--f:clamp(15px,min(1.3vw,2.3svh),30px);--b:min(152svh,(100vw - 4vw - var(--gut) - 19.5*var(--f))*1.28);--w:calc(var(--b)*.8811);position:absolute;inset:0;overflow:hidden}
+.cover .bird{position:absolute;height:var(--b);width:var(--w);left:max(4vw,(100vw - var(--w))/2 - 8vw);top:max(13svh,100svh - var(--b))}
+.cover .body{stroke-width:2.5}
+.cover .lid{stroke-width:3.4}
+.cover .look{scale:.85;transform-box:fill-box;transform-origin:center}
 .look{transition:translate .5s var(--ease)}
 [data-theme=dark] .look{translate:none!important}
 .scene{opacity:0;transition:opacity .9s}
-.guide{align-self:flex-end;height:var(--b);padding-top:calc(var(--b)*.235 - 4.6em);font-size:var(--f);display:flex;flex-direction:column;align-items:flex-start;gap:1em;animation:arrive 1.2s 1.9s var(--ease) both}
-.guide a{display:flex;align-items:baseline;gap:22px;padding:4px 0}
-.guide b{font-weight:400;font-size:1.75em;line-height:1.35;letter-spacing:.08em;background:linear-gradient(var(--ink),var(--ink)) 0 100%/0 1.5px no-repeat;transition:background-size .6s var(--ease)}
+.guide{position:absolute;right:var(--gut);bottom:clamp(24px,3.4vw,46px);font-size:var(--f);display:grid;gap:.5em;animation:arrive 1.2s 1.9s var(--ease) both}
+.guide a{display:grid;grid-template-columns:7.4em auto;align-items:baseline;padding:.22em 0}
+.guide b{justify-self:start;font-weight:400;font-size:1.6em;line-height:1.35;letter-spacing:.08em;background:linear-gradient(var(--ink),var(--ink)) 0 100%/0 1.5px no-repeat;transition:background-size .6s var(--ease)}
 .guide span{font-size:clamp(14px,.7em,16px);color:var(--sub)}
 .guide a:hover b,.guide a:focus-visible b{background-size:calc(100% - .08em) 1.5px}
-.cover:has(.guide a:is(:hover,:focus-visible)) .look{translate:7px 0}
-.cover:has(.guide a:nth-child(1):is(:hover,:focus-visible)) .look{translate:6px -5px}
-.cover:has(.guide a:nth-child(3):is(:hover,:focus-visible)) .look{translate:6px 5px}
-.cover:has(.guide a:nth-child(4):is(:hover,:focus-visible)) .look{translate:4px 9px}
+.cover:has(.guide a:is(:hover,:focus-visible)) .look{translate:6px 5px}
+.cover:has(.guide a:nth-child(1):is(:hover,:focus-visible)) .look{translate:7px 3px}
+.cover:has(.guide a:nth-child(3):is(:hover,:focus-visible)) .look{translate:5px 6px}
+.cover:has(.guide a:nth-child(4):is(:hover,:focus-visible)) .look{translate:4px 7px}
 .cover:has(.guide a:nth-child(2):is(:hover,:focus-visible)) .scene,.bird:hover .scene{opacity:1}
 @keyframes arrive{from{opacity:0;translate:-14px 0}}
 
@@ -139,10 +143,6 @@ button{font:inherit;letter-spacing:inherit;color:inherit;background:none;border:
 .copy{font-size:14px;padding:12px 6px;color:var(--sub)}.copy:hover{color:var(--ink)}
 .note{color:var(--sub);font-size:15px;margin-top:12px;word-break:auto-phrase;text-wrap:balance}
 
-@media (min-width:1001px) and (min-aspect-ratio:3/2){
-.cover{padding-left:calc(var(--gut) + 6vw)}
-}
-@media (max-width:1000px){.home .foot{display:none}}
 @media (max-width:860px){
 .cat{grid-template-columns:1fr}.cat+.cat{margin-top:28px}
 }
@@ -150,10 +150,11 @@ button{font:inherit;letter-spacing:inherit;color:inherit;background:none;border:
 .head{flex-direction:column;position:relative}
 .bulb{position:absolute;right:calc(var(--gut) - 8px);top:17px;margin:0}
 .head nav{gap:28px}
-.cover{--b:clamp(230px,min(100svh - 490px,88vw),420px);flex-direction:column;justify-content:space-between;align-items:center;gap:36px;padding-top:36px}
-.guide{order:-1;align-self:stretch;height:auto;padding:0;gap:4px;font-size:14px}
-.guide a{padding:7px 0}.guide b{font-size:25px;min-width:5.2em}
-.home .foot{display:none}
+.cover{--b:clamp(230px,min(100svh - 490px,88vw),420px);position:relative;inset:auto;flex:1;display:flex;flex-direction:column;justify-content:space-between;align-items:center;gap:36px;padding:36px var(--gut) 0}
+.cover .bird{position:static;flex:none}
+.cover .body{stroke-width:4.5}.cover .lid{stroke-width:5}.cover .look{scale:1}
+.guide{position:static;order:-1;align-self:stretch;gap:4px;font-size:14px}
+.guide a{grid-template-columns:auto 1fr;gap:22px;padding:7px 0}.guide b{font-size:25px;min-width:5.2em}
 .home .head{position:relative}
 .sub{font-size:13px}.home .sub{font-size:15px}.roles{font-size:13px;margin-top:16px;line-height:1.7}
 .tiles{flex-direction:column;flex-wrap:nowrap;gap:40px}.tiles>i{display:none}
