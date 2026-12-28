@@ -58,15 +58,15 @@ button{font:inherit;letter-spacing:inherit;color:inherit;background:none;border:
 .home .sub{font-size:clamp(16px,1.35vw,20px);margin-top:clamp(6px,.8vw,12px)}
 .roles{margin-top:clamp(20px,2.6vw,38px);font-size:clamp(14px,1.15vw,17px);letter-spacing:.14em;line-height:1.85}
 .home .foot{position:absolute;left:0;bottom:0;padding-top:0}
-.cover{--b:clamp(300px,min(70svh,100svh - 190px,46vw),760px);flex:1;display:flex;justify-content:center;align-items:flex-end;gap:clamp(40px,6vw,104px);padding:32px var(--gut) 0}
+.cover{--b:clamp(300px,min(87svh,50vw),1300px);flex:1;display:flex;justify-content:center;align-items:flex-end;gap:clamp(36px,5.4vw,104px);padding:24px var(--gut) 0}
 .cover .bird{height:var(--b);width:calc(var(--b)*.8811);flex:none}
 .look{transition:translate .5s var(--ease)}
 [data-theme=dark] .look{translate:none!important}
 .scene{opacity:0;transition:opacity .9s}
-.guide{align-self:flex-end;height:var(--b);padding-top:calc(var(--b)*.235 - 88px);display:flex;flex-direction:column;align-items:flex-start;gap:clamp(12px,2.2svh,22px);animation:arrive 1.2s 1.9s var(--ease) both}
+.guide{align-self:flex-end;height:var(--b);padding-top:calc(var(--b)*.235 - 4.6em);font-size:clamp(16px,min(1.45vw,2.5svh),32px);display:flex;flex-direction:column;align-items:flex-start;gap:1em;animation:arrive 1.2s 1.9s var(--ease) both}
 .guide a{display:flex;align-items:baseline;gap:22px;padding:4px 0}
-.guide b{font-weight:400;font-size:clamp(26px,2.5vw,36px);line-height:1.35;letter-spacing:.08em;background:linear-gradient(var(--ink),var(--ink)) 0 100%/0 1.5px no-repeat;transition:background-size .6s var(--ease)}
-.guide span{font-size:14px;color:var(--sub)}
+.guide b{font-weight:400;font-size:1.75em;line-height:1.35;letter-spacing:.08em;background:linear-gradient(var(--ink),var(--ink)) 0 100%/0 1.5px no-repeat;transition:background-size .6s var(--ease)}
+.guide span{font-size:clamp(14px,.7em,16px);color:var(--sub)}
 .guide a:hover b,.guide a:focus-visible b{background-size:calc(100% - .08em) 1.5px}
 .cover:has(.guide a:is(:hover,:focus-visible)) .look{translate:7px 0}
 .cover:has(.guide a:nth-child(1):is(:hover,:focus-visible)) .look{translate:6px -5px}
@@ -139,6 +139,10 @@ button{font:inherit;letter-spacing:inherit;color:inherit;background:none;border:
 .copy{font-size:14px;padding:12px 6px;color:var(--sub)}.copy:hover{color:var(--ink)}
 .note{color:var(--sub);font-size:15px;margin-top:12px;word-break:auto-phrase;text-wrap:balance}
 
+@media (min-width:1001px){
+.cover{padding-left:calc(var(--gut) + 6vw)}
+}
+@media (max-width:1000px){.home .foot{display:none}}
 @media (max-width:860px){
 .cat{grid-template-columns:1fr}.cat+.cat{margin-top:28px}
 }
@@ -147,7 +151,7 @@ button{font:inherit;letter-spacing:inherit;color:inherit;background:none;border:
 .bulb{position:absolute;right:calc(var(--gut) - 8px);top:17px;margin:0}
 .head nav{gap:28px}
 .cover{--b:clamp(230px,min(100svh - 490px,88vw),420px);flex-direction:column;justify-content:space-between;align-items:center;gap:36px;padding-top:36px}
-.guide{order:-1;align-self:stretch;height:auto;padding:0;gap:4px}
+.guide{order:-1;align-self:stretch;height:auto;padding:0;gap:4px;font-size:14px}
 .guide a{padding:7px 0}.guide b{font-size:25px;min-width:5.2em}
 .home .foot{display:none}
 .home .head{position:relative}
