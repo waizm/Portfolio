@@ -57,13 +57,13 @@ button{font:inherit;letter-spacing:inherit;color:inherit;background:none;border:
 .home .name{font-size:clamp(34px,3.3vw,50px)}
 .home .sub{font-size:clamp(16px,1.35vw,20px);margin-top:clamp(6px,.8vw,12px)}
 .roles{margin-top:clamp(20px,2.6vw,38px);font-size:clamp(14px,1.15vw,17px);letter-spacing:.14em;line-height:1.85}
-.home .foot{position:absolute;left:0;bottom:0;padding-top:0}
-.cover{--b:clamp(300px,min(87svh,50vw),1300px);flex:1;display:flex;justify-content:center;align-items:flex-end;gap:clamp(36px,5.4vw,104px);padding:24px var(--gut) 0}
+.home .foot{position:absolute;right:0;bottom:0;padding-top:0}
+.cover{--f:clamp(16px,min(1.45vw,2.5svh),32px);--g:clamp(36px,5.4vw,104px);--b:clamp(300px,min(87svh,(98vw - 2*var(--gut) - var(--g) - 15.5*var(--f))*1.135),1300px);flex:1;display:flex;justify-content:center;align-items:flex-end;gap:var(--g);padding:24px var(--gut) 0}
 .cover .bird{height:var(--b);width:calc(var(--b)*.8811);flex:none}
 .look{transition:translate .5s var(--ease)}
 [data-theme=dark] .look{translate:none!important}
 .scene{opacity:0;transition:opacity .9s}
-.guide{align-self:flex-end;height:var(--b);padding-top:calc(var(--b)*.235 - 4.6em);font-size:clamp(16px,min(1.45vw,2.5svh),32px);display:flex;flex-direction:column;align-items:flex-start;gap:1em;animation:arrive 1.2s 1.9s var(--ease) both}
+.guide{align-self:flex-end;height:var(--b);padding-top:calc(var(--b)*.235 - 4.6em);font-size:var(--f);display:flex;flex-direction:column;align-items:flex-start;gap:1em;animation:arrive 1.2s 1.9s var(--ease) both}
 .guide a{display:flex;align-items:baseline;gap:22px;padding:4px 0}
 .guide b{font-weight:400;font-size:1.75em;line-height:1.35;letter-spacing:.08em;background:linear-gradient(var(--ink),var(--ink)) 0 100%/0 1.5px no-repeat;transition:background-size .6s var(--ease)}
 .guide span{font-size:clamp(14px,.7em,16px);color:var(--sub)}
@@ -139,7 +139,7 @@ button{font:inherit;letter-spacing:inherit;color:inherit;background:none;border:
 .copy{font-size:14px;padding:12px 6px;color:var(--sub)}.copy:hover{color:var(--ink)}
 .note{color:var(--sub);font-size:15px;margin-top:12px;word-break:auto-phrase;text-wrap:balance}
 
-@media (min-width:1001px){
+@media (min-width:1001px) and (min-aspect-ratio:3/2){
 .cover{padding-left:calc(var(--gut) + 6vw)}
 }
 @media (max-width:1000px){.home .foot{display:none}}
