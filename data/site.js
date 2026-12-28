@@ -255,8 +255,8 @@ window.SITE = {
     {
       "year": 2025,
       "category": "Graphic Design",
-      "title": "「“震災の教訓を明日へつなぐ” みんなの心のコンサート」公演プログラム",
-      "role": "デザインを担当",
+      "title": "「“震災の教訓を明日へつなぐ” みんなの心のコンサート」",
+      "role": "公演プログラムのデザインを担当",
       "url": "https://www.hyogo-yakult.jp/blog/news/10831/",
       "gallery": ""
     },
