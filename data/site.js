@@ -241,7 +241,7 @@ window.SITE = {
     {
       "year": 2025,
       "category": "Background Art",
-      "title": "スマートフォン向けADVゲームの背景イラスト制作 多数",
+      "title": "スマートフォン向けADVゲームの背景イラスト 多数制作",
       "url": "",
       "gallery": ""
     },
