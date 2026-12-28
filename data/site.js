@@ -200,7 +200,7 @@ window.SITE = {
       "year": 2026,
       "category": "Background Art",
       "title": "スマートフォン向けADVゲーム",
-      "role": "背景イラスト 多数制作",
+      "role": "背景イラスト制作（多数）",
       "url": "",
       "gallery": ""
     },
@@ -256,7 +256,7 @@ window.SITE = {
       "year": 2025,
       "category": "Background Art",
       "title": "スマートフォン向けADVゲーム",
-      "role": "背景イラスト 多数制作",
+      "role": "背景イラスト制作（多数）",
       "url": "",
       "gallery": ""
     },
