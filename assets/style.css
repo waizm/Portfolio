@@ -79,6 +79,17 @@ button{font:inherit;letter-spacing:inherit;color:inherit;background:none;border:
 .cover:has(.guide a:nth-child(2):is(:hover,:focus-visible)) .scene,.bird:hover .scene{opacity:1}
 @keyframes arrive{from{opacity:0;translate:-14px 0}}
 
+/* 縦長の画面（スマホ・タブレット）：鳥を左にはみ出させ、案内を鳥の中に置く */
+@media (max-width:640px),(max-width:1000px) and (orientation:portrait){
+.cover{--f:clamp(14px,2.1vw,19px);--w:136vw;--b:calc(var(--w)*1.135);--line:4.6}
+.cover .bird{left:-40vw;top:max(130px + 18vw,100svh - var(--b)*.92)}
+.cover .lid{stroke-width:4.4}
+.guide{right:auto;left:var(--gut);bottom:clamp(22px,4svh,56px);gap:clamp(0px,.6svh,10px)}
+.guide a{grid-template-columns:7.8em auto;padding:clamp(5px,.9svh,10px) 0}
+.guide b{font-size:1.7em}
+.guide span{font-size:clamp(13px,.8em,16px)}
+}
+
 /* 作品一覧：切り抜かず、縦横比のまま行の高さをそろえる */
 .tiles{display:flex;flex-wrap:wrap;gap:var(--gap)}
 .tiles>i{flex:1000 1 0;height:0}
@@ -150,21 +161,18 @@ button{font:inherit;letter-spacing:inherit;color:inherit;background:none;border:
 .head{flex-direction:column;position:relative}
 .bulb{position:absolute;right:calc(var(--gut) - 8px);top:17px;margin:0}
 .head nav{gap:28px}
-.cover{--line:7;--b:clamp(230px,min(100svh - 490px,88vw),420px);position:relative;inset:auto;flex:1;display:flex;flex-direction:column;justify-content:space-between;align-items:center;gap:36px;padding:36px var(--gut) 0}
-.cover .bird{position:static;flex:none}
-.cover .lid{stroke-width:5.5}
-.guide{position:static;order:-1;align-self:stretch;gap:4px;font-size:14px}
-.guide a{grid-template-columns:auto 1fr;gap:22px;padding:7px 0}.guide b{font-size:25px;min-width:5.2em}
-.home .head{position:relative}
 .sub{font-size:13px}.home .sub{font-size:15px}.roles{font-size:13px;margin-top:16px;line-height:1.7}
-.tiles{flex-direction:column;flex-wrap:nowrap;gap:40px}.tiles>i{display:none}
-.tile{flex:none}
+.tiles{gap:34px 12px}.tiles>i{display:none}
+.tile{--h:56vw;flex-grow:calc(var(--r)*10)}
+.tile .cap b{font-size:14px;line-height:1.5}.tile .cap{font-size:12px;line-height:1.6;letter-spacing:.04em;padding-top:10px}
 .info,.year{grid-template-columns:1fr}
 .year h2{margin-bottom:12px}
 .cat h3{line-height:1.6;margin-bottom:4px}
 .cat li{font-size:15px;line-height:1.5;letter-spacing:.04em}
 .cat li+li{margin-top:15px}
 .cat+.cat{margin-top:26px}
-.filter{gap:0 20px;font-size:14px}.filter button{padding:10px 0}
+.filter{flex-wrap:nowrap;gap:22px;font-size:14px;overflow-x:auto;scrollbar-width:none;margin:-14px calc(var(--gut)*-1) 26px;padding-inline:var(--gut)}
+.filter::-webkit-scrollbar{display:none}.filter button{flex:none;padding:10px 0}
+.plates{margin-inline:calc(var(--gut)*-1);gap:10px}.plates img{max-height:none;width:100%}.plates figcaption{padding-inline:var(--gut)}
 }
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
