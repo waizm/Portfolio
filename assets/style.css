@@ -76,7 +76,7 @@ button{font:inherit;letter-spacing:inherit;color:inherit;background:none;border:
 .scene{opacity:0;transition:opacity .9s}
 .guide{position:absolute;right:var(--gut);bottom:clamp(24px,3.4vw,46px);font-size:var(--f);display:grid;gap:.5em;animation:arrive 1.2s 1.9s var(--ease) both}
 .guide a{display:block;padding:.22em 0}
-.guide b{display:inline-block;font-weight:400;font-size:1.85em;line-height:1.35;letter-spacing:.08em;background:linear-gradient(var(--ink),var(--ink)) 0 100%/0 1.5px no-repeat;transition:background-size .6s var(--ease)}
+.guide b{display:inline-block;font-weight:400;font-size:1.5em;line-height:1.35;letter-spacing:.08em;background:linear-gradient(var(--ink),var(--ink)) 0 100%/0 1.5px no-repeat;transition:background-size .6s var(--ease)}
 .guide a:hover b,.guide a:focus-visible b{background-size:calc(100% - .08em) 1.5px}
 .cover:has(.guide a:is(:hover,:focus-visible)) .look{translate:6px 5px}
 .cover:has(.guide a:nth-child(1):is(:hover,:focus-visible)) .look{translate:7px 3px}
