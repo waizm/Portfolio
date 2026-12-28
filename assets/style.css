@@ -59,11 +59,11 @@ button{font:inherit;letter-spacing:inherit;color:inherit;background:none;border:
 .home .sub{font-size:clamp(16px,1.35vw,20px);margin-top:clamp(6px,.8vw,12px)}
 .roles{margin-top:clamp(20px,2.6vw,38px);font-size:clamp(14px,1.15vw,17px);letter-spacing:.14em;line-height:1.85}
 .home .foot{display:none}
-.cover{--f:clamp(15px,min(1.3vw,2.3svh),30px);--b:min(152svh,(100vw - 4vw - var(--gut) - 19.5*var(--f))*1.28);--w:calc(var(--b)*.8811);position:absolute;inset:0;overflow:hidden}
+/* --line が鳥の線の太さ。名刺と同じ比率なら9 */
+.cover{--line:5;--f:clamp(15px,min(1.3vw,2.3svh),30px);--b:min(152svh,(100vw - 4vw - var(--gut) - 19.5*var(--f))*1.28);--w:calc(var(--b)*.8811);position:absolute;inset:0;overflow:hidden}
 .cover .bird{position:absolute;height:var(--b);width:var(--w);left:max(4vw,(100vw - var(--w))/2 - 8vw);top:max(13svh,100svh - var(--b))}
-.cover .body{stroke-width:2.5}
-.cover .lid{stroke-width:3.4}
-.cover .look{scale:.85;transform-box:fill-box;transform-origin:center}
+.cover .body{stroke-width:var(--line)}
+.cover .lid{stroke-width:4.4}
 .look{transition:translate .5s var(--ease)}
 [data-theme=dark] .look{translate:none!important}
 .scene{opacity:0;transition:opacity .9s}
@@ -150,9 +150,9 @@ button{font:inherit;letter-spacing:inherit;color:inherit;background:none;border:
 .head{flex-direction:column;position:relative}
 .bulb{position:absolute;right:calc(var(--gut) - 8px);top:17px;margin:0}
 .head nav{gap:28px}
-.cover{--b:clamp(230px,min(100svh - 490px,88vw),420px);position:relative;inset:auto;flex:1;display:flex;flex-direction:column;justify-content:space-between;align-items:center;gap:36px;padding:36px var(--gut) 0}
+.cover{--line:7;--b:clamp(230px,min(100svh - 490px,88vw),420px);position:relative;inset:auto;flex:1;display:flex;flex-direction:column;justify-content:space-between;align-items:center;gap:36px;padding:36px var(--gut) 0}
 .cover .bird{position:static;flex:none}
-.cover .body{stroke-width:4.5}.cover .lid{stroke-width:5}.cover .look{scale:1}
+.cover .lid{stroke-width:5.5}
 .guide{position:static;order:-1;align-self:stretch;gap:4px;font-size:14px}
 .guide a{grid-template-columns:auto 1fr;gap:22px;padding:7px 0}.guide b{font-size:25px;min-width:5.2em}
 .home .head{position:relative}
