@@ -15,8 +15,8 @@ button{font:inherit;letter-spacing:inherit;color:inherit;background:none;border:
 
 /* 見出し部分 */
 .head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px 48px;padding:clamp(24px,3.6vw,48px) var(--gut) clamp(36px,5vw,72px)}
-.name{font-size:clamp(22px,2vw,27px);line-height:1.4;letter-spacing:.2em;font-weight:500}
-.roles{font-size:14px;letter-spacing:.12em;line-height:1.7;margin-top:6px}
+.name{font-size:clamp(25px,2.1vw,29px);line-height:1.3;letter-spacing:.22em;font-weight:500}
+.sub{font-size:14px;letter-spacing:.16em;line-height:1.7;margin-top:4px}
 .head nav{display:flex;gap:clamp(20px,2.6vw,40px);font-size:16px;letter-spacing:.12em}
 .head nav a{padding-block:8px;margin-top:-3px;background:linear-gradient(var(--ink),var(--ink)) 0 calc(100% - 6px)/0 1px no-repeat;transition:background-size .5s var(--ease)}
 .head nav a[aria-current],.head nav a:hover{background-size:calc(100% - .12em) 1px}
@@ -48,9 +48,11 @@ button{font:inherit;letter-spacing:inherit;color:inherit;background:none;border:
 
 /* 表紙：鳥が画面の下端に立ち、視線の先に案内がある */
 .home main{display:flex}
-.home .head{padding-bottom:0}
-.home .name{font-size:clamp(28px,3.2vw,46px);line-height:1.3}
-.home .roles{font-size:clamp(14px,1.15vw,17px);margin-top:10px}
+.home .head{position:absolute;inset:0 0 auto;z-index:1;padding-bottom:0;pointer-events:none}
+.home .head>*{pointer-events:auto}
+.home .name{font-size:clamp(34px,3.3vw,50px)}
+.home .sub{font-size:clamp(16px,1.35vw,20px);margin-top:clamp(6px,.8vw,12px)}
+.roles{margin-top:clamp(20px,2.6vw,38px);font-size:clamp(14px,1.15vw,17px);letter-spacing:.14em;line-height:1.85}
 .home .foot{position:absolute;left:0;bottom:0;padding-top:0}
 .cover{--b:clamp(300px,min(70svh,100svh - 190px,46vw),760px);flex:1;display:flex;justify-content:center;align-items:flex-end;gap:clamp(40px,6vw,104px);padding:32px var(--gut) 0}
 .cover .bird{height:var(--b);width:calc(var(--b)*.8811);flex:none}
@@ -140,11 +142,12 @@ button{font:inherit;letter-spacing:inherit;color:inherit;background:none;border:
 .head{flex-direction:column;position:relative}
 .bulb{position:absolute;right:calc(var(--gut) - 8px);top:17px;margin:0}
 .head nav{gap:28px}
-.cover{--b:clamp(230px,min(100svh - 440px,88vw),420px);flex-direction:column;justify-content:space-between;align-items:center;gap:36px;padding-top:36px}
+.cover{--b:clamp(230px,min(100svh - 490px,88vw),420px);flex-direction:column;justify-content:space-between;align-items:center;gap:36px;padding-top:36px}
 .guide{order:-1;align-self:stretch;height:auto;padding:0;gap:4px}
 .guide a{padding:7px 0}.guide b{font-size:25px;min-width:5.2em}
 .home .foot{display:none}
-.roles{font-size:13px;letter-spacing:.06em}.home .roles{font-size:13px}
+.home .head{position:relative}
+.sub{font-size:13px}.home .sub{font-size:15px}.roles{font-size:13px;margin-top:16px;line-height:1.7}
 .tiles{flex-direction:column;flex-wrap:nowrap;gap:40px}.tiles>i{display:none}
 .tile{flex:none}
 .info,.year{grid-template-columns:1fr}

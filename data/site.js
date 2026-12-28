@@ -2,7 +2,8 @@ window.SITE = {
   "site": {
     "name": "イズミ",
     "nameEn": "izumi",
-    "roles": "Background Artist / Illustrator / Graphic Designer",
+    "nameReal": "和泉隆之",
+    "roles": "Background Art\nIllustration\nGraphic Design",
     "url": "https://waizm.com",
     "description": "背景美術・イラスト・グラフィックデザインを手がけるイズミ（izumi）のポートフォリオサイトです。",
     "email": "wa.izumi.co@gmail.com",

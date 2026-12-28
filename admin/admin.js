@@ -178,7 +178,8 @@
     const s = data.site;
     return h('form', { onsubmit: e => e.preventDefault() },
       h('div', { class: 'r2' }, field('名前', input(s, 'name')), field('英字の名前', input(s, 'nameEn'))),
-      field('肩書き', input(s, 'roles')),
+      field('本名（空欄なら表示しません）', input(s, 'nameReal')),
+      field('肩書き（1行に1つ）', area(s, 'roles', 3), 'トップページで、名前の下に1行ずつ並びます。'),
       field('サイトの説明', area(s, 'description', 2), '検索結果や、SNSでリンクを貼ったときに表示されます。'),
       h('div', { class: 'r2' }, field('メールアドレス', input(s, 'email', { type: 'email' })), field('XアカウントのURL', input(s, 'x', { type: 'url' }))),
       field('Contactの案内文', area(s, 'contactText', 2)), field('Contactの補足（任意）', area(s, 'contactNote', 3)),
