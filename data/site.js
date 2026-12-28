@@ -25,17 +25,17 @@ window.SITE = {
       },
       "images": [
         {
-          "src": "images/pride-inclubu/1.jpg",
-          "thumb": "images/pride-inclubu/1-s.jpg",
-          "w": 921,
-          "h": 1293,
+          "src": "images/pride-inclubu/my6pj638hm1.jpg",
+          "thumb": "images/pride-inclubu/my6pj638hm1-s.jpg",
+          "w": 1711,
+          "h": 2400,
           "caption": ""
         },
         {
-          "src": "images/pride-inclubu/2.jpg",
-          "thumb": "images/pride-inclubu/2-s.jpg",
-          "w": 921,
-          "h": 1293,
+          "src": "images/pride-inclubu/my6pj7woy9j.jpg",
+          "thumb": "images/pride-inclubu/my6pj7woy9j-s.jpg",
+          "w": 1711,
+          "h": 2400,
           "caption": ""
         }
       ],
