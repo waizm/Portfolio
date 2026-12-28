@@ -15,7 +15,7 @@
   // 鳥：カーソルや指のほうへ、まず目を向け、少し遅れて頭を傾ける。タップでまばたき、眠っているときは薄目を開ける
   // 眠っている間は寝息を立て、しばらく触らないと、うとうとして眠る。Contact でボタンを押すとおじぎをする
   // MOVE は動きの大きさ、BREATH は寝息の大きさ、DOZE はうとうとしはじめるまでの秒数
-  const MOVE = 1, BREATH = 1, DOZE = 20;
+  const MOVE = 1, BREATH = 2.3, DOZE = 20;
   if (!matchMedia('(prefers-reduced-motion:reduce)').matches) document.querySelectorAll('.bird').forEach(bird => {
     const body = bird.querySelector('.body'), look = bird.querySelector('.look'), eye = bird.querySelector('.eye');
     const clip = bird.querySelector('clipPath path'), rest = body.getAttribute('d');
@@ -68,8 +68,8 @@
       for (const k in now) if (Math.abs(to[k] - now[k]) > .004 || Math.abs(vel[k]) > .02) busy = true;
       if (!busy) Object.assign(now, to);
       const still = !busy && !now.a && !now.x && !now.s;
-      // 吸うときは少し速く、吐くときはゆっくり
-      const br = BREATH * now.s * (breath < .4 ? 1 - Math.cos(Math.PI * breath / .4) : 1 + Math.cos(Math.PI * (breath - .4) / .6)) / 2;
+      // 吸うときは少し速く、吐くときはゆっくり。Contact の小さな鳥は、見てわかるように少し大きめ
+      const br = BREATH * (bird.closest('.cover') ? 1 : 1.5) * now.s * (breath < .4 ? 1 - Math.cos(Math.PI * breath / .4) : 1 + Math.cos(Math.PI * (breath - .4) / .6)) / 2;
       const d = still ? rest : draw(now.a, now.x, br);
       body.setAttribute('d', d); if (clip) clip.setAttribute('d', d + 'Z');
       look.setAttribute('transform', `translate(${f(now.x + now.gx)} ${f(now.gy - br * 2.6)}) rotate(${now.a.toFixed(3)} ${NX} ${NY})`);
