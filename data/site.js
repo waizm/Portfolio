@@ -199,6 +199,14 @@ window.SITE = {
     {
       "year": 2026,
       "category": "Background Art",
+      "title": "スマートフォン向けADVゲーム",
+      "role": "背景イラスト 多数制作",
+      "url": "",
+      "gallery": ""
+    },
+    {
+      "year": 2026,
+      "category": "Background Art",
       "title": "TVアニメ『魔法騎士レイアース』エンディング",
       "role": "美術ボード制作",
       "url": "https://lunadigi.com/works/ray_ed/",
