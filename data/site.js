@@ -124,7 +124,7 @@ window.SITE = {
       "year": 2024,
       "type": "Personal Work",
       "category": "Background Art",
-      "top": true,
+      "top": false,
       "text": "",
       "link": {
         "label": "",
