@@ -44,6 +44,7 @@ button{font:inherit;letter-spacing:inherit;color:inherit;background:none;border:
 /* 鳥のマーク */
 .bird .body{fill:none;stroke:var(--ink);stroke-width:9;stroke-linecap:round;stroke-miterlimit:10}
 .bird .body{transition:stroke .5s}
+.bird{overflow:visible;clip-path:inset(-10% -10% 0 -10%)}
 .bird .lid{fill:none;stroke:var(--ink);stroke-width:6;stroke-linecap:round;opacity:0;transition:opacity .25s,stroke .5s}
 .bird .eye{transition:fill .5s,scale .35s,opacity .1s .25s;fill:var(--ink);transform-box:fill-box;transform-origin:center;animation:blink 7s 4s infinite}
 .draw .body{stroke-dasharray:1;animation:draw 2.4s .2s cubic-bezier(.5,.1,.3,1) both}
@@ -54,8 +55,8 @@ button{font:inherit;letter-spacing:inherit;color:inherit;background:none;border:
 @keyframes blink{0%,96%,100%{transform:none}98%{transform:scaleY(.1)}}
 
 /* 明かりを消すと眠る */
-[data-theme=dark] .bird .eye{scale:1 .05;opacity:0}
-[data-theme=dark] .bird .lid{opacity:1;transition-delay:.2s}
+[data-theme=dark] .bird:not(.peek) .eye{scale:1 .05;opacity:0}
+[data-theme=dark] .bird:not(.peek) .lid{opacity:1;transition-delay:.2s}
 
 /* 表紙：鳥を画面いっぱいに切り取り、視線の先（右下）に案内を置く */
 .home{position:relative;min-height:max(100svh,520px)}
@@ -71,16 +72,11 @@ button{font:inherit;letter-spacing:inherit;color:inherit;background:none;border:
 .cover .bird{position:absolute;height:var(--b);width:var(--w);left:max(4vw,(100vw - var(--w))/2 - 8vw);top:max(13svh,100svh - var(--b))}
 .cover .body{stroke-width:var(--line)}
 .cover .lid{stroke-width:4.4}
-.look{transition:translate .5s var(--ease)}
-[data-theme=dark] .look{translate:none!important}
 .scene{opacity:0;transition:opacity .9s}
 .guide{position:absolute;right:var(--gut);bottom:clamp(24px,3.4vw,46px);font-size:var(--f);display:grid;gap:.5em;animation:arrive 1.2s 1.9s var(--ease) both}
 .guide a{display:block;padding:.22em 0}
 .guide b{display:inline-block;font-weight:400;font-size:1.5em;line-height:1.35;letter-spacing:.08em;background:linear-gradient(var(--ink),var(--ink)) 0 100%/0 1.5px no-repeat;transition:background-size .6s var(--ease)}
 .guide a:hover b,.guide a:focus-visible b{background-size:calc(100% - .08em) 1.5px}
-.cover:has(.guide a:is(:hover,:focus-visible)) .look{translate:6px 5px}
-.cover:has(.guide a:nth-child(1):is(:hover,:focus-visible)) .look{translate:7px 3px}
-.cover:has(.guide a:nth-child(3):is(:hover,:focus-visible)) .look{translate:5px 6px}
 .cover:has(.guide a:nth-child(2):is(:hover,:focus-visible)) .scene,.bird:hover .scene{opacity:1}
 @keyframes arrive{from{opacity:0;translate:-14px 0}}
 
