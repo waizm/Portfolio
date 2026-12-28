@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<title>サイトの更新 | イズミ</title>
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500&amp;display=swap">
+<link rel="stylesheet" href="admin.css">
+</head>
+<body>
+<header>
+<nav role="tablist" aria-label="編集する内容">
+<button role="tab" data-tab="gallery">Gallery</button><button role="tab" data-tab="works">Works</button><button role="tab" data-tab="site">基本情報</button><button role="tab" data-tab="connect">公開設定</button>
+</nav>
+<p id="state" role="status"></p>
+<div class="act"><button class="b" id="preview">プレビュー</button><button class="b main" id="publish">公開する</button></div>
+</header>
+<main id="main"></main>
+<div id="toast" role="status" hidden></div>
+<script src="../data/site.js"></script>
+<script src="../assets/render.js"></script>
+<script src="admin.js"></script>
+</body>
+</html>
