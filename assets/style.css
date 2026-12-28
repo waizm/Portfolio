@@ -25,12 +25,12 @@ button{font:inherit;letter-spacing:inherit;color:inherit;background:none;border:
 .head nav a{padding-block:8px;margin-top:-3px;background:linear-gradient(var(--ink),var(--ink)) 0 calc(100% - 6px)/0 1px no-repeat;transition:background-size .5s var(--ease)}
 .head nav a[aria-current],.head nav a:hover{background-size:calc(100% - .12em) 1px}
 .who{margin-right:auto}
-.tools{flex:none;display:flex;margin:-1px -10px 0 -16px}
+.tools{flex:none;display:flex;margin:-1px -12px 0 -16px}
 .home .tools{margin-top:-6px}
 .bulb,.xlink{flex:none;width:44px;height:44px;display:grid;place-items:center}
-.xlink::before{content:"";width:19px;height:19px;background:var(--ink);-webkit-mask:url(x.svg) center/contain no-repeat;mask:url(x.svg) center/contain no-repeat;transition:background-color .5s,opacity .3s}
+.xlink::before{content:"";width:20px;height:20px;background:var(--ink);-webkit-mask:url(x.svg) center/contain no-repeat;mask:url(x.svg) center/contain no-repeat;transition:background-color .5s,opacity .3s}
 .xlink:hover::before{opacity:.55}
-.bulb svg{width:28px;height:28px;fill:none;stroke:var(--ink);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;transition:stroke .5s}
+.bulb svg{width:28px;height:28px;overflow:visible;fill:none;stroke:var(--ink);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;transition:stroke .5s}
 .rays{transform-origin:18px 15px;transition:opacity .4s,scale .4s var(--ease)}
 [data-theme=dark] .rays{opacity:0;scale:.75}
 .line{border-bottom:1px solid var(--ink);padding-bottom:3px;transition:opacity .3s}
@@ -162,7 +162,7 @@ button{font:inherit;letter-spacing:inherit;color:inherit;background:none;border:
 }
 @media (max-width:640px){
 .head{flex-direction:column;position:relative}
-.tools,.home .tools{position:absolute;right:calc(var(--gut) - 8px);top:17px;margin:0}
+.tools,.home .tools{position:absolute;right:calc(var(--gut) - 12px);top:17px;margin:0}
 .head nav{gap:28px}
 .sub{font-size:13px}.home .sub{font-size:15px}.roles{font-size:13px;margin-top:16px;line-height:1.7}
 .tiles{gap:34px 12px}.tiles>i{display:none}
