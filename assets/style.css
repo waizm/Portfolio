@@ -1,4 +1,4 @@
-:root{color-scheme:light;--paper:#f4f4f4;--veil:rgb(244 244 244/.93);--ink:#000;--sub:#555;--hair:#bdbdbd;--gut:clamp(20px,4.4vw,64px);--gap:clamp(16px,2vw,28px);--ease:cubic-bezier(.2,.7,.2,1)}
+:root{color-scheme:light;--accent:#00C3FF;--paper:#f4f4f4;--veil:rgb(244 244 244/.93);--ink:#000;--sub:#555;--hair:#bdbdbd;--gut:clamp(20px,4.4vw,64px);--gap:clamp(16px,2vw,28px);--ease:cubic-bezier(.2,.7,.2,1)}
 :root[data-theme=dark]{color-scheme:dark;--paper:#171717;--ink:#f0f0f0;--sub:#a8a8a8;--hair:#3d3d3d;--veil:rgb(23 23 23/.9)}
 *{box-sizing:border-box;min-width:0}
 html{-webkit-text-size-adjust:100%}
@@ -74,7 +74,7 @@ button{font:inherit;letter-spacing:inherit;color:inherit;background:none;border:
 .guide{position:absolute;right:var(--gut);bottom:clamp(24px,3.4vw,46px);font-size:var(--f);display:grid;gap:.5em;animation:arrive 1.2s 1.9s var(--ease) both}
 .guide a{display:grid;grid-template-columns:7.4em auto;align-items:baseline;padding:.22em 0}
 .guide b{justify-self:start;font-weight:400;font-size:1.6em;line-height:1.35;letter-spacing:.08em;background:linear-gradient(var(--ink),var(--ink)) 0 100%/0 1.5px no-repeat;transition:background-size .6s var(--ease)}
-.guide span{font-size:clamp(14px,.7em,16px);color:var(--sub)}
+.guide span{font-size:clamp(14px,.7em,16px);color:var(--accent)}
 .guide a:hover b,.guide a:focus-visible b{background-size:calc(100% - .08em) 1.5px}
 .cover:has(.guide a:is(:hover,:focus-visible)) .look{translate:6px 5px}
 .cover:has(.guide a:nth-child(1):is(:hover,:focus-visible)) .look{translate:7px 3px}
@@ -144,7 +144,7 @@ button{font:inherit;letter-spacing:inherit;color:inherit;background:none;border:
 .cat li{line-height:1.8;word-break:auto-phrase;text-wrap:pretty}
 .cat a{background:linear-gradient(var(--ink),var(--ink)) 0 100%/0 1px no-repeat;transition:background-size .6s var(--ease)}
 .cat a:hover{background-size:100% 1px}
-.out{font-size:.8em;margin-left:.5em;color:#00C3FF}
+.out{font-size:.8em;margin-left:.5em;color:var(--accent)}
 
 /* お問い合わせ */
 .ask{display:flex;flex-direction:column;align-items:center;text-align:center;padding-top:clamp(8px,4vh,56px)}
