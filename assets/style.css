@@ -38,6 +38,9 @@ button{font:inherit;letter-spacing:inherit;color:inherit;background:none;border:
 .foot{padding:clamp(72px,9vw,140px) var(--gut) 32px;letter-spacing:.12em}
 .foot small{font-size:13px}
 
+/* メニューは名刺の「works」に合わせてすべて小文字 */
+.head nav a,.guide b{text-transform:lowercase}
+
 /* 鳥のマーク */
 .bird .body{fill:none;stroke:var(--ink);stroke-width:9;stroke-linecap:round;stroke-miterlimit:10}
 .bird .body{transition:stroke .5s}
@@ -72,9 +75,8 @@ button{font:inherit;letter-spacing:inherit;color:inherit;background:none;border:
 [data-theme=dark] .look{translate:none!important}
 .scene{opacity:0;transition:opacity .9s}
 .guide{position:absolute;right:var(--gut);bottom:clamp(24px,3.4vw,46px);font-size:var(--f);display:grid;gap:.5em;animation:arrive 1.2s 1.9s var(--ease) both}
-.guide a{display:grid;grid-template-columns:7.4em auto;align-items:baseline;padding:.22em 0}
-.guide b{justify-self:start;font-weight:400;font-size:1.6em;line-height:1.35;letter-spacing:.08em;background:linear-gradient(var(--ink),var(--ink)) 0 100%/0 1.5px no-repeat;transition:background-size .6s var(--ease)}
-.guide span{font-size:clamp(14px,.7em,16px);color:var(--sub)}
+.guide a{display:block;padding:.22em 0}
+.guide b{display:inline-block;font-weight:400;font-size:1.85em;line-height:1.35;letter-spacing:.08em;background:linear-gradient(var(--ink),var(--ink)) 0 100%/0 1.5px no-repeat;transition:background-size .6s var(--ease)}
 .guide a:hover b,.guide a:focus-visible b{background-size:calc(100% - .08em) 1.5px}
 .cover:has(.guide a:is(:hover,:focus-visible)) .look{translate:6px 5px}
 .cover:has(.guide a:nth-child(1):is(:hover,:focus-visible)) .look{translate:7px 3px}
@@ -88,9 +90,8 @@ button{font:inherit;letter-spacing:inherit;color:inherit;background:none;border:
 .cover .bird{left:-40vw;top:max(130px + 18vw,100svh - var(--b)*.92)}
 .cover .lid{stroke-width:4.4}
 .guide{right:auto;left:var(--gut);bottom:clamp(22px,4svh,56px);gap:clamp(0px,.6svh,10px)}
-.guide a{grid-template-columns:7.8em auto;padding:clamp(5px,.9svh,10px) 0}
-.guide b{font-size:1.7em}
-.guide span{font-size:clamp(13px,.8em,16px)}
+.guide a{padding:clamp(5px,.9svh,10px) 0}
+.guide b{font-size:1.95em}
 }
 
 /* 作品一覧：切り抜かず、縦横比のまま行の高さをそろえる */
