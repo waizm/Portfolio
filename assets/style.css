@@ -163,14 +163,15 @@ button{font:inherit;letter-spacing:inherit;color:inherit;background:none;border:
 .copy{font-size:14px;padding:12px 6px;color:var(--sub)}.copy:hover{color:var(--ink)}
 .note{color:var(--sub);font-size:15px;margin-top:12px;word-break:auto-phrase;text-wrap:balance}
 
-.about{max-width:760px;margin:clamp(72px,9vw,120px) auto 0;padding-top:clamp(28px,3vw,40px);border-top:1px solid var(--hair);display:grid;grid-template-columns:130px minmax(0,1fr);gap:20px var(--gap)}
-.about h2{font-size:15px;font-weight:500;letter-spacing:.1em;line-height:2}
-.about p{line-height:2;word-break:auto-phrase;text-wrap:pretty}.about p+p{margin-top:1.1em}
-.about dl{margin-top:32px;font-size:15px;line-height:1.8}
-.about dl div{display:grid;grid-template-columns:7em minmax(0,1fr);gap:2px 20px}.about dl div+div{margin-top:10px}
+.about{max-width:860px;margin:clamp(88px,10vw,136px) auto 0;padding-top:clamp(44px,4.6vw,64px);border-top:1px solid var(--hair);display:grid;grid-template-columns:140px minmax(0,1fr);gap:28px var(--gap)}
+.about h2{font-size:15px;font-weight:500;letter-spacing:.1em;line-height:2.3}
+.about p{line-height:2.3;word-break:auto-phrase;text-wrap:pretty}.about p+p{margin-top:1.7em}
+.about dl{margin-top:64px;font-size:15px;line-height:2}
+.about dl div{display:grid;grid-template-columns:8em minmax(0,1fr);gap:6px 24px}.about dl div+div{margin-top:28px}
 .about dt{color:var(--sub)}.about dd{margin:0;word-break:auto-phrase;text-wrap:pretty}.about dd span{display:inline-block}
-@media (max-width:860px){.about{grid-template-columns:minmax(0,1fr);gap:14px}.about p,.about dl{font-size:15px}.about p{line-height:1.9}.about dl{margin-top:26px}}
-@media (max-width:480px){.about dl div{grid-template-columns:minmax(0,1fr)}.about dl div+div{margin-top:16px}.about dt{font-size:13px}}
+.about .rows span{display:block}.about .rows span+span{margin-top:4px}
+@media (max-width:860px){.about{grid-template-columns:minmax(0,1fr);gap:24px}.about p,.about dl{font-size:15px}.about p{line-height:2.15}.about dl{margin-top:52px}}
+@media (max-width:480px){.about dl div{grid-template-columns:minmax(0,1fr)}.about dl div+div{margin-top:30px}.about dt{font-size:13px}.about .rows span+span{margin-top:8px}.about .rows span{line-height:1.8}}
 @media (max-width:1180px){.cat li{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:860px){
 .cat{grid-template-columns:minmax(0,1fr)}.cat+.cat{margin-top:44px}
