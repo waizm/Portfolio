@@ -96,7 +96,7 @@ window.SITE = {
     },
     {
       "id": "mugenup",
-      "title": "MUGENUP コンペ応募作品",
+      "title": "MUGENUP『初夏の日差しを描く一枚』金賞受賞作品",
       "year": 2024,
       "type": "Award",
       "category": "Background Art",
