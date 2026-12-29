@@ -9,7 +9,9 @@ window.SITE = {
     "email": "wa.izumi.co@gmail.com",
     "x": "https://x.com/_wa_izm",
     "contactText": "お仕事のご依頼・お問い合わせは下記のメールまでご連絡ください。",
-    "contactNote": "ご依頼の際は、内容・用途・ご希望の納期・ご予算をお知らせいただけるとスムーズです。"
+    "contactNote": "ご依頼の際は、内容・用途・ご希望の納期・ご予算をお知らせいただけるとスムーズです。",
+    "profile": "背景美術を中心に、イラストやグラフィックデザインを手がけています。\n一つひとつ丁寧に描写することを大切にしています。\n\nカメラ店に5年間勤務したのち、フリーランスのイラストレーターとして活動。ゲームやTVアニメの背景イラスト、美術ボードの制作などに携わっています。",
+    "profileItems": "使用ソフト：Photoshop / CLIP STUDIO PAINT / Illustrator / Blender\n対応業務：ゲーム背景 / アニメ背景 / 2Dワークス（画面内の文字・模様・貼り込み素材の制作） / グラフィックデザイン（チラシ・プログラムなど）"
   },
   "gallery": [
     {
@@ -262,6 +264,14 @@ window.SITE = {
     },
     {
       "year": 2025,
+      "category": "Background Art",
+      "title": "TikTok向け縦型ショートアニメ",
+      "role": "背景イラスト制作",
+      "url": "",
+      "gallery": "tiktok"
+    },
+    {
+      "year": 2025,
       "category": "Graphic Design",
       "title": "「“震災の教訓を明日へつなぐ” みんなの心のコンサート」",
       "role": "公演プログラムのデザインを担当",
@@ -275,6 +285,14 @@ window.SITE = {
       "role": "金賞受賞",
       "url": "",
       "gallery": "mugenup"
+    },
+    {
+      "year": 2024,
+      "category": "Illustration",
+      "title": "Twitch配信用キャラクター ＆ スタンプ",
+      "role": "イラスト制作",
+      "url": "",
+      "gallery": "twitch"
     }
   ]
 };

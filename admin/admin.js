@@ -183,6 +183,8 @@
       field('サイトの説明', area(s, 'description', 2), '検索結果や、SNSでリンクを貼ったときに表示されます。'),
       h('div', { class: 'r2' }, field('メールアドレス', input(s, 'email', { type: 'email' })), field('XアカウントのURL', input(s, 'x', { type: 'url' }))),
       field('Contactの案内文', area(s, 'contactText', 2)), field('Contactの補足（任意）', area(s, 'contactNote', 3)),
+      field('プロフィール', area(s, 'profile', 6), 'Contactページの下に表示されます。1行あけると段落が分かれます。空欄なら表示しません。'),
+      field('プロフィールの項目（1行に1つ）', area(s, 'profileItems', 3), '「使用ソフト：Photoshop / Illustrator」のように、見出しと内容を「：」で区切ります。'),
       field('サイトのアドレス', input(s, 'url', { type: 'url' })));
   }
 
